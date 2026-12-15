@@ -6,9 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 1.1.2
 
-### Fixed
+### Changed
 
-- Fixed `ArgumentError` raised on Ruby 2.6 when initializing a record with no arguments, `nil`, or a hash with string keys.
+- Minimum required Ruby version is now 2.7.
+- Minimum required ActiveModel version is now 6.0.
 
 ## 1.1.1
 
