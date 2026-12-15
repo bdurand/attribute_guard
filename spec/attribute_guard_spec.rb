@@ -24,6 +24,25 @@ RSpec.describe AttributeGuard do
       record = KeywordArgumentsModel.new(option: "test")
       expect(record.option).to eq "test"
     end
+
+    it "does not add arguments when called without any" do
+      expect(NoArgumentsModel.new).to be_a(NoArgumentsModel)
+    end
+
+    it "forwards a nil argument to the class constructor" do
+      record = TestModel.new(nil)
+      expect(record.name).to be_nil
+    end
+
+    it "forwards a hash with string keys to the class constructor" do
+      record = TestModel.new({"name" => "test"})
+      expect(record.name).to eq "test"
+    end
+
+    it "forwards a hash with symbol keys to the class constructor" do
+      record = TestModel.new({name: "test"})
+      expect(record.name).to eq "test"
+    end
   end
 
   describe "attribute_locked?" do

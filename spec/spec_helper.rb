@@ -118,6 +118,19 @@ class KeywordArgumentsModel
   end
 end
 
+class NoArgumentsModel
+  include ActiveModel::Validations
+  include AttributeGuard
+
+  def initialize
+    super
+  end
+
+  def new_record?
+    true
+  end
+end
+
 RSpec.configure do |config|
   config.warnings = true
   config.disable_monkey_patching!

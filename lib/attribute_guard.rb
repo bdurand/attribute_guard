@@ -52,10 +52,13 @@ module AttributeGuard
   end
 
   module Initializer
-    def initialize(*args, **kwargs)
+    # Keyword arguments are forwarded with ruby2_keywords rather than an explicit **kwargs
+    # because Ruby 2.6 turns an empty **kwargs into an extra positional hash when calling super.
+    def initialize(*args)
       @unlocked_attributes = nil
       super
     end
+    ruby2_keywords(:initialize) if respond_to?(:ruby2_keywords, true)
   end
 
   # Validator that checks for changes to locked attributes.
